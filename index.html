@@ -1,24 +1,505 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10172a">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
 
-<!-- Monetag Verification -->
-<meta name="monetag" content="1dec5b4c2793316c3343a8d9550c75f1">
+<title>Your Quiz — Learn • Play • Win</title>
 
-<!-- HilltopAds Verification -->
-<meta name="1190a4e43f4995e907688315c636de41fc9a8ae6" content="1190a4e43f4995e907688315c636de41fc9a8ae6">
+<meta name="description" content="Your Quiz - Fun and educational quizzes about science, technology, history, geography and general knowledge.">
 
 <!-- Adcash Library -->
-<script id="aclib" type="text/javascript" src="https://acscdn.com/script/aclib.js"></script>
+<script id="aclib" type="text/javascript"
+src="https://acscdn.com/script/aclib.js"></script>
 
 <!-- Adcash Autotag -->
 <script type="text/javascript">
-aclib.runAutoTag({
-    zoneId: 'su5cttf62c'
-});
+    aclib.runAutoTag({
+        zoneId: 'bstcplbinw',
+    });
 </script>
 
-<title>Your Quiz — Learn • Play • Win</title>
+<style>
+:root {
+  --bg:#101827;
+  --card:#1c293b;
+  --text:#ffffff;
+  --muted:#aab6c8;
+  --primary:#7565ff;
+  --border:#34445b;
+}
+.light {
+  --bg:#f3f5fb;
+  --card:#ffffff;
+  --text:#172033;
+  --muted:#68748a;
+  --primary:#635bdf;
+  --border:#dce2ed;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:.3s;
+}
+header {
+  padding:20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+}
+.logo {font-size:25px;font-weight:bold}
+.logo span {color:var(--primary)}
+button,select,input {
+  font:inherit;
+}
+button {
+  cursor:pointer;
+  border:0;
+  border-radius:10px;
+  padding:12px 17px;
+  background:var(--primary);
+  color:white;
+  font-weight:bold;
+}
+button:disabled {opacity:.5;cursor:not-allowed}
+.container {
+  width:min(950px,94%);
+  margin:25px auto;
+}
+.hero {
+  text-align:center;
+  padding:35px 15px;
+}
+.hero h1 {font-size:38px;margin-bottom:10px}
+.hero p {color:var(--muted)}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:20px 0;
+}
+.card {
+  background:var(--card);
+  padding:20px;
+  border:1px solid var(--border);
+  border-radius:15px;
+}
+.stat {text-align:center}
+.stat strong {
+  display:block;
+  font-size:27px;
+  color:var(--primary);
+}
+.categories {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:12px;
+}
+.category {
+  text-align:center;
+  padding:22px 10px;
+  cursor:pointer;
+  transition:.2s;
+}
+.category:hover {transform:translateY(-4px);border-color:var(--primary)}
+.category .emoji {font-size:35px}
+.category h3 {margin-bottom:0}
+#quizScreen {display:none}
+.progress {
+  height:8px;
+  background:var(--border);
+  border-radius:20px;
+  overflow:hidden;
+  margin:15px 0;
+}
+#progressBar {
+  height:100%;
+  background:var(--primary);
+  width:0%;
+  transition:.3s;
+}
+#question {font-size:22px;line-height:1.5}
+.options {
+  display:grid;
+  gap:12px;
+  margin:20px 0;
+}
+.option {
+  background:var(--bg);
+  border:1px solid var(--border);
+  padding:15px;
+  border-radius:10px;
+  cursor:pointer;
+}
+.option:hover {border-color:var(--primary)}
+.option.correct {background:#176b43;color:white}
+.option.wrong {background:#922d3b;color:white}
+.controls {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.secondary {
+  background:var(--card);
+  color:var(--text);
+  border:1px solid var(--border);
+}
+.hidden {display:none!important}
+footer {
+  text-align:center;
+  padding:30px;
+  color:var(--muted);
+}
+input,select {
+  background:var(--bg);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:12px;
+  width:100%;
+  margin:7px 0;
+}
+.small {color:var(--muted);font-size:13px}
+@media(max-width:550px) {
+ .hero h1 {font-size:29px}
+ .stats {gap:7px}
+ .stat {padding:12px 5px}
+ .stat strong {font-size:21px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌍 Your <span>Quiz</span></div>
+  <button class="secondary" onclick="toggleTheme()">🌙 / ☀️</button>
+</header>
+
+<main class="container">
+
+<section id="homeScreen">
+  <div class="hero">
+    <h1>THE WORLD IS YOUR CLASSROOM</h1>
+    <p>Learn • Play • Win</p>
+    <p>Challenge your brain with fun educational quizzes!</p>
+    <button onclick="startRandom()">🎲 Surprise Me</button>
+    <button onclick="dailyChallenge()">🔥 Daily Challenge</button>
+  </div>
+
+  <div class="stats">
+    <div class="card stat">
+      <strong id="totalPlayed">0</strong>
+      <span class="small">Questions Played</span>
+    </div>
+    <div class="card stat">
+      <strong id="totalScore">0</strong>
+      <span class="small">Total Correct</span>
+    </div>
+    <div class="card stat">
+      <strong id="bestScore">0</strong>
+      <span class="small">Best Score</span>
+    </div>
+  </div>
+
+  <h2>Choose Your Category</h2>
+  <div class="categories" id="categories"></div>
+
+  <div class="card" style="margin-top:25px">
+    <h2>➕ Add Your Own Question</h2>
+    <input id="newQuestion" placeholder="Enter your question">
+    <input id="answer1" placeholder="Option 1">
+    <input id="answer2" placeholder="Option 2">
+    <input id="answer3" placeholder="Option 3">
+    <input id="answer4" placeholder="Option 4">
+    <select id="correctAnswer">
+      <option value="0">Correct answer: Option 1</option>
+      <option value="1">Correct answer: Option 2</option>
+      <option value="2">Correct answer: Option 3</option>
+      <option value="3">Correct answer: Option 4</option>
+    </select>
+    <select id="newCategory">
+      <option>Science</option>
+      <option>Technology</option>
+      <option>History</option>
+      <option>Geography</option>
+      <option>Sports</option>
+      <option>General Knowledge</option>
+    </select>
+    <button onclick="addQuestion()">Save Question</button>
+    <p class="small">Your custom questions are stored locally in this browser.</p>
+  </div>
+</section>
+
+<section id="quizScreen">
+  <div class="card">
+    <div class="controls">
+      <span id="categoryName">Science</span>
+      <span id="questionNumber">1 / 10</span>
+    </div>
+    <div class="progress">
+      <div id="progressBar"></div>
+    </div>
+    <h2 id="question"></h2>
+    <div class="options" id="options"></div>
+    <p id="feedback" aria-live="polite"></p>
+    <div class="controls">
+      <button class="secondary" onclick="goHome()">← Home</button>
+      <button id="nextBtn" onclick="nextQuestion()" disabled>Next →</button>
+    </div>
+  </div>
+</section>
+
+<section id="resultScreen" class="hidden">
+  <div class="card" style="text-align:center">
+    <h1>🏆 Quiz Completed!</h1>
+    <h2 id="finalScore"></h2>
+    <p id="resultMessage"></p>
+    <button onclick="startRandom()">Play Again</button>
+    <button class="secondary" onclick="goHome()">Home</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 Your Quiz</p>
+  <p>Learn Something New Every Day 🌍</p>
+</footer>
+
+<script>
+const categories = [
+ ["Science","🔬"],
+ ["Technology","💻"],
+ ["History","🏛️"],
+ ["Geography","🌍"],
+ ["Sports","⚽"],
+ ["General Knowledge","🧠"]
+];
+
+const questions = [
+ {c:"Science",q:"What is the chemical symbol for water?",o:["CO2","H2O","O2","NaCl"],a:1},
+ {c:"Science",q:"Which planet is known as the Red Planet?",o:["Venus","Mars","Jupiter","Saturn"],a:1},
+ {c:"Science",q:"What is the center of an atom called?",o:["Electron","Nucleus","Cell","Core"],a:1},
+ {c:"Science",q:"Which gas do plants absorb?",o:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],a:2},
+ {c:"Science",q:"How many bones are in an adult human body?",o:["106","206","306","406"],a:1},
+
+ {c:"Technology",q:"What does CPU stand for?",o:["Central Processing Unit","Computer Power Unit","Control Program Utility","Central Program User"],a:0},
+ {c:"Technology",q:"Which company created Android?",o:["Apple","Google","Microsoft","Intel"],a:1},
+ {c:"Technology",q:"What does HTML stand for?",o:["Hyper Text Markup Language","High Tech Machine Language","Hyper Transfer Main Link","Home Tool Markup Language"],a:0},
+ {c:"Technology",q:"Which is an operating system?",o:["Python","Linux","HTML","Wi-Fi"],a:1},
+ {c:"Technology",q:"What does URL mean?",o:["Uniform Resource Locator","Universal Record Link","User Reference Location","Unified Router Link"],a:0},
+
+ {c:"History",q:"Who was the first President of the United States?",o:["Abraham Lincoln","George Washington","John Adams","Thomas Jefferson"],a:1},
+ {c:"History",q:"In which year did India become independent?",o:["1942","1945","1947","1950"],a:2},
+ {c:"History",q:"Which ancient civilization built the pyramids of Giza?",o:["Roman","Greek","Egyptian","Mayan"],a:2},
+ {c:"History",q:"Who was known as the Iron Man of India?",o:["Nehru","Sardar Vallabhbhai Patel","Gandhi","Subhas Chandra Bose"],a:1},
+
+ {c:"Geography",q:"What is the largest ocean?",o:["Atlantic","Indian","Arctic","Pacific"],a:3},
+ {c:"Geography",q:"What is the capital of Japan?",o:["Seoul","Tokyo","Beijing","Bangkok"],a:1},
+ {c:"Geography",q:"Which is the highest mountain in the world?",o:["K2","Everest","Kilimanjaro","Denali"],a:1},
+ {c:"Geography",q:"Which country has the largest population?",o:["India","USA","Russia","Australia"],a:0},
+
+ {c:"Sports",q:"How many players are on a football team on the field?",o:["9","10","11","12"],a:2},
+ {c:"Sports",q:"Which sport uses a shuttlecock?",o:["Tennis","Badminton","Cricket","Hockey"],a:1},
+ {c:"Sports",q:"How many rings are on the Olympic flag?",o:["4","5","6","7"],a:1},
+
+ {c:"General Knowledge",q:"What is the capital of India?",o:["Mumbai","New Delhi","Kolkata","Chennai"],a:1},
+ {c:"General Knowledge",q:"How many days are in a leap year?",o:["364","365","366","367"],a:2},
+ {c:"General Knowledge",q:"Which is the largest mammal?",o:["Elephant","Blue whale","Giraffe","Shark"],a:1},
+ {c:"General Knowledge",q:"What is the currency of Japan?",o:["Won","Yuan","Yen","Dollar"],a:2}
+];
+
+let quizQuestions = [];
+let current = 0;
+let score = 0;
+let selected = false;
+let played = Number(localStorage.played || 0);
+let totalCorrect = Number(localStorage.totalCorrect || 0);
+let best = Number(localStorage.best || 0);
+
+function updateStats(){
+ document.getElementById("totalPlayed").textContent=played;
+ document.getElementById("totalScore").textContent=totalCorrect;
+ document.getElementById("bestScore").textContent=best;
+}
+
+function getAllQuestions(){
+ let custom=[];
+ try { custom=JSON.parse(localStorage.customQuestions || "[]"); }
+ catch(e){}
+ return [...questions,...custom];
+}
+
+function renderCategories(){
+ const area=document.getElementById("categories");
+ area.innerHTML="";
+ categories.forEach(([name,emoji])=>{
+  const div=document.createElement("div");
+  div.className="card category";
+  div.innerHTML=`<div class="emoji">${emoji}</div><h3>${name}</h3>`;
+  div.onclick=()=>startQuiz(name);
+  area.appendChild(div);
+ });
+}
+
+function shuffle(array){
+ return [...array].sort(()=>Math.random()-0.5);
+}
+
+function startQuiz(category){
+ quizQuestions=shuffle(getAllQuestions().filter(q=>q.c===category)).slice(0,10);
+ if(!quizQuestions.length){
+  alert("No questions available in this category yet.");
+  return;
+ }
+ beginQuiz(category);
+}
+
+function startRandom(){
+ const all=shuffle(getAllQuestions());
+ quizQuestions=all.slice(0,10);
+ if(!quizQuestions.length)return;
+ beginQuiz("Mixed Challenge");
+}
+
+function dailyChallenge(){
+ const today=new Date().toISOString().slice(0,10);
+ quizQuestions=shuffle(getAllQuestions()).slice(0,10);
+ if(localStorage.dailyDate===today && localStorage.dailyDone==="true"){
+  alert("You have already completed today's challenge!");
+  return;
+ }
+ localStorage.dailyDate=today;
+ beginQuiz("Daily Challenge");
+}
+
+function beginQuiz(name){
+ current=0;
+ score=0;
+ document.getElementById("homeScreen").style.display="none";
+ document.getElementById("resultScreen").classList.add("hidden");
+ document.getElementById("quizScreen").style.display="block";
+ document.getElementById("categoryName").textContent=name;
+ showQuestion();
+}
+
+function showQuestion(){
+ selected=false;
+ const q=quizQuestions[current];
+ document.getElementById("questionNumber").textContent=(current+1)+" / "+quizQuestions.length;
+ document.getElementById("progressBar").style.width=(current/quizQuestions.length*100)+"%";
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("feedback").textContent="";
+ document.getElementById("nextBtn").disabled=true;
+ const area=document.getElementById("options");
+ area.innerHTML="";
+ q.o.forEach((answer,index)=>{
+  const btn=document.createElement("button");
+  btn.className="option";
+  btn.textContent=answer;
+  btn.onclick=()=>chooseAnswer(index,btn);
+  area.appendChild(btn);
+ });
+}
+
+function chooseAnswer(index,button){
+ if(selected)return;
+ selected=true;
+ const q=quizQuestions[current];
+ const buttons=document.querySelectorAll(".option");
+ buttons.forEach((btn,i)=>{
+  btn.disabled=true;
+  if(i===q.a)btn.classList.add("correct");
+ });
+ if(index===q.a){
+  score++;
+  document.getElementById("feedback").textContent="✅ Correct answer!";
+ } else {
+  button.classList.add("wrong");
+  document.getElementById("feedback").textContent="❌ Correct answer: "+q.o[q.a];
+ }
+ document.getElementById("nextBtn").disabled=false;
+}
+
+function nextQuestion(){
+ if(!selected)return;
+ current++;
+ if(current<quizQuestions.length)showQuestion();
+ else showResult();
+}
+
+function showResult(){
+ document.getElementById("quizScreen").style.display="none";
+ document.getElementById("resultScreen").classList.remove("hidden");
+ document.getElementById("finalScore").textContent=score+" / "+quizQuestions.length;
+ const percentage=Math.round(score/quizQuestions.length*100);
+ document.getElementById("resultMessage").textContent=
+ percentage>=80?"Excellent! Amazing performance!":
+ percentage>=50?"Good job! Keep learning!":"Keep practising. You can do better!";
+ played+=quizQuestions.length;
+ totalCorrect+=score;
+ best=Math.max(best,score);
+ localStorage.played=played;
+ localStorage.totalCorrect=totalCorrect;
+ localStorage.best=best;
+ if(document.getElementById("categoryName").textContent==="Daily Challenge"){
+  localStorage.dailyDone="true";
+ }
+ updateStats();
+}
+
+function goHome(){
+ document.getElementById("quizScreen").style.display="none";
+ document.getElementById("resultScreen").classList.add("hidden");
+ document.getElementById("homeScreen").style.display="block";
+}
+
+function addQuestion(){
+ const q=document.getElementById("newQuestion").value.trim();
+ const options=[
+  document.getElementById("answer1").value.trim(),
+  document.getElementById("answer2").value.trim(),
+  document.getElementById("answer3").value.trim(),
+  document.getElementById("answer4").value.trim()
+ ];
+ if(!q || options.some(x=>!x)){
+  alert("Please fill all question and answer fields.");
+  return;
+ }
+ let custom=[];
+ try{custom=JSON.parse(localStorage.customQuestions || "[]");}catch(e){}
+ custom.push({
+  c:document.getElementById("newCategory").value,
+  q:q,
+  o:options,
+  a:Number(document.getElementById("correctAnswer").value)
+ });
+ localStorage.customQuestions=JSON.stringify(custom);
+ document.getElementById("newQuestion").value="";
+ options.forEach((x,i)=>document.getElementById("answer"+(i+1)).value="");
+ alert("Question saved successfully!");
+}
+
+function toggleTheme(){
+ document.body.classList.toggle("light");
+ localStorage.theme=document.body.classList.contains("light")?"light":"dark";
+}
+
+if(localStorage.theme==="light"){
+ document.body.classList.add("light");
+}
+
+renderCategories();
+updateStats();
+</script>
+
+</body>
+</html>
